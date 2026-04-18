@@ -4,6 +4,8 @@ import Image from "next/image";
 import { useState } from "react";
 
 type Locale = "ja" | "en";
+const repoBasePath =
+  process.env.NODE_ENV === "production" ? "/Nyullsiza-s_Portfolio" : "";
 
 const profiles = {
   ja: {
@@ -62,21 +64,21 @@ const profiles = {
 function getLinkImage(linkKey: string) {
   if (linkKey === "qiita") {
     return {
-      src: "/qiita-icon.png",
+      src: `${repoBasePath}/qiita-icon.png`,
       alt: "Qiita logo",
     };
   }
 
   if (linkKey === "github") {
     return {
-      src: "/GitHub_Invertocat_Black.svg",
+      src: `${repoBasePath}/GitHub_Invertocat_Black.svg`,
       alt: "GitHub logo",
     };
   }
 
   if (linkKey === "x") {
     return {
-      src: "/logo-black.png",
+      src: `${repoBasePath}/logo-black.png`,
       alt: "X logo",
     };
   }
